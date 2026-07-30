@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>자기소개 - 홍길동</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Outfit:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #1c2a33;
+      --muted: #5a6b76;
+      --accent: #0d7377;
+      --accent-dark: #095456;
+      --bg: #f3f7f6;
+      --surface: #ffffff;
+      --line: #d5e0dd;
+      --soft: #e8f2f1;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Noto Sans KR", sans-serif;
+      color: var(--ink);
+      line-height: 1.7;
+      background:
+        radial-gradient(ellipse at top left, #d9ecea 0%, transparent 45%),
+        radial-gradient(ellipse at bottom right, #e4ebe8 0%, transparent 40%),
+        var(--bg);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Header */
+    header {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 64px 24px 44px;
+      text-align: center;
+    }
+
+    .profile {
+      display: inline-block;
+      position: relative;
+      margin-bottom: 28px;
+    }
+
+    .profile::before {
+      content: "";
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #b8e0dc, #0d7377 55%, #095456);
+      z-index: 0;
+    }
+
+    .profile img {
+      position: relative;
+      z-index: 1;
+      width: 148px;
+      height: 148px;
+      object-fit: cover;
+      border-radius: 50%;
+      background: #fff;
+      border: 4px solid var(--surface);
+      display: block;
+      box-shadow: 0 10px 28px rgba(9, 84, 86, 0.18);
+      transition: transform 0.3s ease;
+    }
+
+    .profile:hover img {
+      transform: scale(1.04) rotate(-2deg);
+    }
+
+    header h1 {
+      font-family: "Outfit", "Noto Sans KR", sans-serif;
+      font-size: 2.75rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--accent-dark);
+      margin-bottom: 10px;
+    }
+
+    .role-badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--accent-dark);
+      background: var(--soft);
+      border: 1px solid var(--line);
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    header > p#tagline {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 1.7em;
+    }
+
+    header > p .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      background: var(--accent);
+      margin-left: 2px;
+      vertical-align: text-bottom;
+      animation: blink 0.8s step-end infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    header hr {
+      display: none;
+    }
+
+    .toolbar {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 100;
+      display: flex;
+      gap: 8px;
+    }
+
+    .toolbar button {
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .toolbar button:hover {
+      background: var(--soft);
+      color: var(--accent-dark);
+    }
+
+    /* Nav */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(243, 247, 246, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      padding: 14px 24px;
+    }
+
+    nav h2 {
+      display: none;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 18px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    nav a {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    nav a.active {
+      font-weight: 700;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 2px;
+    }
+
+    /* Main */
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 32px 36px;
+      scroll-margin-top: 64px;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    section h2 {
+      font-size: 1.35rem;
+      color: var(--accent-dark);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--soft);
+    }
+
+    section p {
+      color: var(--ink);
+      font-size: 1rem;
+    }
+
+    /* Lists */
+    section ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    #strengths ul li,
+    #weaknesses p {
+      position: relative;
+      padding-left: 18px;
+    }
+
+    #strengths ul li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.65em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* Skills */
+    #skills ul {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    #skills li {
+      background: var(--soft);
+      color: var(--accent-dark);
+      font-weight: 500;
+      font-size: 0.92rem;
+      padding: 8px 16px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+
+    #skills li:hover,
+    #skills li.highlight {
+      transform: translateY(-3px);
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(13, 115, 119, 0.25);
+    }
+
+    #skill-message {
+      margin-top: 14px;
+      font-size: 0.92rem;
+      color: var(--accent-dark);
+      font-weight: 500;
+      min-height: 1.5em;
+    }
+
+    /* Projects */
+    #projects h3 {
+      font-size: 1.05rem;
+      margin-top: 20px;
+      margin-bottom: 6px;
+      color: var(--ink);
+      padding-left: 14px;
+      border-left: 3px solid var(--accent);
+    }
+
+    #projects h3:first-of-type {
+      margin-top: 8px;
+    }
+
+    #projects h3 + p {
+      padding-left: 17px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Motto */
+    #motto blockquote {
+      background: var(--soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 20px 24px;
+      margin-top: 4px;
+    }
+
+    #motto blockquote p {
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--accent-dark);
+      font-style: italic;
+    }
+
+    /* Contact */
+    #contact ul {
+      gap: 12px;
+    }
+
+    #contact li {
+      font-size: 0.98rem;
+    }
+
+    #copy-email {
+      font-family: inherit;
+      font-size: 0.8rem;
+      margin-left: 8px;
+      padding: 3px 10px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--soft);
+      color: var(--accent-dark);
+      cursor: pointer;
+    }
+
+    #copy-email:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Back to top */
+    #top-btn {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 44px;
+      height: 44px;
+      border: none;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s, transform 0.2s;
+      box-shadow: 0 4px 14px rgba(13, 115, 119, 0.3);
+      z-index: 90;
+    }
+
+    #top-btn.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #top-btn:hover {
+      transform: translateY(-3px);
+      background: var(--accent-dark);
+    }
+
+    /* Dark mode */
+    body.dark {
+      --ink: #e8f0ee;
+      --muted: #9aafaa;
+      --accent: #3dbdbd;
+      --accent-dark: #7dd3d0;
+      --bg: #121a1c;
+      --surface: #1a2427;
+      --line: #2d3c40;
+      --soft: #243033;
+    }
+
+    body.dark {
+      background:
+        radial-gradient(ellipse at top left, #1a3030 0%, transparent 45%),
+        radial-gradient(ellipse at bottom right, #1a2427 0%, transparent 40%),
+        var(--bg);
+    }
+
+    body.dark nav {
+      background: rgba(18, 26, 28, 0.92);
+    }
+
+    body.dark .profile img {
+      border-color: var(--surface);
+      background: #2a3437;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    body.dark .profile::before {
+      background: linear-gradient(145deg, #3dbdbd, #0d7377 55%, #1a3030);
+    }
+
+    body.dark #skills li.highlight,
+    body.dark #skills li:hover {
+      box-shadow: 0 4px 12px rgba(61, 189, 189, 0.25);
+    }
+
+    /* Footer */
+    body > hr {
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 24px 40px;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      header {
+        padding: 48px 20px 28px;
+      }
+
+      .profile img {
+        width: 120px;
+        height: 120px;
+      }
+
+      header h1 {
+        font-size: 2.1rem;
+      }
+
+      section {
+        padding: 24px 20px;
+      }
+
+      nav ul {
+        gap: 6px 12px;
+      }
+
+      nav a {
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button type="button" id="theme-btn" aria-label="다크 모드 전환">다크 모드</button>
+  </div>
+
+  <header>
+    <div class="profile">
+      <img src="P.png" alt="홍길동 프로필 사진" width="148" height="148" />
+    </div>
+    <h1>홍길동</h1>
+    <span class="role-badge">예비 웹 개발자</span>
+    <p id="tagline"></p>
+    <hr />
+  </header>
+
+  <nav>
+    <h2>목차</h2>
+    <ul>
+      <li><a href="#intro">자기소개</a></li>
+      <li><a href="#personality">성격</a></li>
+      <li><a href="#strengths">장점</a></li>
+      <li><a href="#weaknesses">단점</a></li>
+      <li><a href="#skills">기술 스택</a></li>
+      <li><a href="#interests">관심 분야</a></li>
+      <li><a href="#projects">프로젝트 경험</a></li>
+      <li><a href="#hobby">취미</a></li>
+      <li><a href="#motto">좌우명</a></li>
+      <li><a href="#goal">목표</a></li>
+      <li><a href="#contact">연락처</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section id="intro">
+      <h2>자기소개</h2>
+      <p>
+        안녕하세요. 저는 새로운 기술을 배우고 직접 만들어 보는 것을 좋아하는 사람입니다.
+        컴퓨터와 프로그래밍에 관심을 가지게 되면서 다양한 프로젝트를 진행했고,
+        문제를 해결하는 과정에서 큰 보람을 느꼈습니다.
+        앞으로도 꾸준히 공부하며 사용자에게 도움이 되는 서비스를 개발하는 것이 목표입니다.
+      </p>
+    </section>
+
+    <section id="personality">
+      <h2>성격</h2>
+      <p>
+        책임감이 강하고 맡은 일은 끝까지 해결하려는 성향을 가지고 있습니다.
+        새로운 환경에도 빠르게 적응하며 다양한 사람들과 원활하게 소통하려고 노력합니다.
+        계획을 세워 차근차근 일을 진행하는 것을 좋아하며,
+        부족한 부분은 꾸준한 학습을 통해 보완하고 있습니다.
+      </p>
+    </section>
+
+    <section id="strengths">
+      <h2>장점</h2>
+      <ul>
+        <li>책임감이 강하다.</li>
+        <li>새로운 기술을 배우는 것을 좋아한다.</li>
+        <li>문제 해결 능력이 뛰어나다.</li>
+        <li>팀원들과 원활하게 협업할 수 있다.</li>
+        <li>계획적으로 업무를 수행한다.</li>
+      </ul>
+    </section>
+
+    <section id="weaknesses">
+      <h2>단점</h2>
+      <p>
+        완벽하게 수행하려는 성향 때문에 시간이 다소 오래 걸리는 경우가 있습니다.
+        하지만 우선순위를 정하고 적절한 시간 안에 마무리하는 습관을 기르기 위해 노력하고 있습니다.
+      </p>
+    </section>
+
+    <section id="skills">
+      <h2>기술 스택</h2>
+      <ul>
+        <li data-desc="웹 페이지의 구조를 만드는 마크업 언어입니다.">HTML</li>
+        <li data-desc="웹 페이지의 디자인과 레이아웃을 담당합니다.">CSS</li>
+        <li data-desc="웹에 동적 기능을 추가하는 프로그래밍 언어입니다.">JavaScript</li>
+        <li data-desc="데이터 처리와 프로그램 개발에 사용하는 언어입니다.">Python</li>
+        <li data-desc="코드 버전 관리와 협업을 위한 도구입니다.">Git</li>
+        <li data-desc="AI를 활용해 더 빠르게 개발할 수 있는 도구입니다.">Cursor AI</li>
+      </ul>
+      <p id="skill-message">기술을 클릭하면 설명이 표시됩니다.</p>
+    </section>
+
+    <section id="interests">
+      <h2>관심 분야</h2>
+      <p>
+        웹 프론트엔드 개발, 사용자 경험(UX), 인공지능을 활용한 웹 서비스 개발에 관심이 있습니다.
+      </p>
+    </section>
+
+    <section id="projects">
+      <h2>프로젝트 경험</h2>
+
+      <h3>1. 학생 성적 관리 프로그램</h3>
+      <p>
+        Python을 이용하여 학생 정보를 입력하고 평균과 등급을 계산하는 프로그램을 제작하였습니다.
+      </p>
+
+      <h3>2. 병원 환자 관리 프로그램</h3>
+      <p>
+        환자의 정보를 관리하고 조건문과 반복문을 활용하여 진료 대기 현황을 확인할 수 있는 프로그램을 구현하였습니다.
+      </p>
+
+      <h3>3. 자기소개 웹페이지 제작</h3>
+      <p>
+        HTML과 CSS를 활용하여 자기소개 페이지를 만들고 JavaScript를 이용해 다양한 동작을 구현하였습니다.
+      </p>
+    </section>
+
+    <section id="hobby">
+      <h2>취미</h2>
+      <p>독서, 음악 감상, 여행, 운동, 새로운 IT 기술 공부</p>
+    </section>
+
+    <section id="motto">
+      <h2>좌우명</h2>
+      <blockquote>
+        <p>"작은 노력들이 모여 큰 변화를 만든다."</p>
+      </blockquote>
+    </section>
+
+    <section id="goal">
+      <h2>목표</h2>
+      <p>
+        사용자가 편리하게 이용할 수 있는 웹 서비스를 직접 기획하고 개발하는 개발자가 되는 것이 목표입니다.
+        꾸준한 학습과 다양한 프로젝트 경험을 통해 실력을 키워 나가겠습니다.
+      </p>
+    </section>
+
+    <section id="contact">
+      <h2>연락처</h2>
+      <ul>
+        <li>
+          이메일: <a href="mailto:hong@example.com" id="email-link">hong@example.com</a>
+          <button type="button" id="copy-email">복사</button>
+        </li>
+        <li>GitHub: <a href="https://github.com/hong" target="_blank">https://github.com/hong</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <hr />
+  <footer>
+    <p>© <span id="year"></span> 홍길동</p>
+  </footer>
+
+  <button type="button" id="top-btn" aria-label="맨 위로">↑</button>
+
+  <script>
+    // 1. 타이핑 효과
+    const tagline = document.getElementById("tagline");
+    const taglineText = "배움을 즐기고 새로운 기술에 도전하는 예비 웹 개발자입니다.";
+    let typeIndex = 0;
+
+    function typeTagline() {
+      if (typeIndex < taglineText.length) {
+        tagline.textContent = taglineText.slice(0, typeIndex + 1);
+        typeIndex += 1;
+        setTimeout(typeTagline, 45);
+      } else {
+        const cursor = document.createElement("span");
+        cursor.className = "cursor";
+        tagline.appendChild(cursor);
+      }
+    }
+
+    typeTagline();
+
+    // 2. 스크롤 시 섹션 등장 애니메이션
+    const sections = document.querySelectorAll("main section");
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    sections.forEach((section) => revealObserver.observe(section));
+
+    // 3. 현재 보고 있는 섹션에 맞춰 목차 강조
+    const navLinks = document.querySelectorAll("nav a");
+
+    const navObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            navLinks.forEach((link) => {
+              link.classList.toggle("active", link.getAttribute("href") === "#" + id);
+            });
+          }
+        });
+      },
+      { rootMargin: "-40% 0px -50% 0px", threshold: 0 }
+    );
+
+    sections.forEach((section) => navObserver.observe(section));
+
+    // 4. 기술 스택 클릭 시 설명 표시
+    const skillItems = document.querySelectorAll("#skills li");
+    const skillMessage = document.getElementById("skill-message");
+
+    skillItems.forEach((item) => {
+      item.addEventListener("click", () => {
+        skillItems.forEach((el) => el.classList.remove("highlight"));
+        item.classList.add("highlight");
+        skillMessage.textContent = item.dataset.desc;
+      });
+    });
+
+    // 5. 다크 모드 토글
+    const themeBtn = document.getElementById("theme-btn");
+
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      const isDark = document.body.classList.contains("dark");
+      themeBtn.textContent = isDark ? "라이트 모드" : "다크 모드";
+      localStorage.setItem("theme", isDark ? "dark" : "light");
+    });
+
+    if (localStorage.getItem("theme") === "dark") {
+      document.body.classList.add("dark");
+      themeBtn.textContent = "라이트 모드";
+    }
+
+    // 6. 맨 위로 버튼
+    const topBtn = document.getElementById("top-btn");
+
+    window.addEventListener("scroll", () => {
+      topBtn.classList.toggle("show", window.scrollY > 400);
+    });
+
+    topBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // 7. 이메일 복사
+    const copyBtn = document.getElementById("copy-email");
+    const emailLink = document.getElementById("email-link");
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(emailLink.textContent);
+        copyBtn.textContent = "복사됨!";
+        setTimeout(() => {
+          copyBtn.textContent = "복사";
+        }, 1500);
+      } catch (err) {
+        copyBtn.textContent = "실패";
+        setTimeout(() => {
+          copyBtn.textContent = "복사";
+        }, 1500);
+      }
+    });
+
+    // 8. 푸터 연도 자동 표시
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
